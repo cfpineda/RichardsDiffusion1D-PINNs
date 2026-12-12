@@ -1,0 +1,6 @@
+code,material,D0_mm2_min,beta,theta0,thetas,selected_seed,T_min,X_mm
+MAT01,DaianMortar,0.00719,41.17241,0.0,0.145,9,1,1.5
+MAT02,HallMortar,0.49,24.25926,0.0,0.27,7,1,14
+MAT03,LepineLimestone,0.378,20.50209,0.0,0.239,4,1,7
+MAT04,YoloClay,0.03265,15.26444,0.04,0.49,6,1,4.5
+MAT05,SarpyLoam,0.048,17.497,0.05,0.41,13,1,4

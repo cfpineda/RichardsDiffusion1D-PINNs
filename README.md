@@ -1,45 +1,41 @@
-# RichardsDiffusion1D-PINNs
+# RichardsDiffusion1D-PINNs | thesis reproducibility package
 
-This repository provides a **minimal, functional implementation** of a
-Physics-Informed Neural Network (PINN) for solving the **1D diffusion form of
-the Richards equation**, using the Hall mortar experiment as a reference case.
+This reproducibility edition accompanies the thesis on PINNs for the one-dimensional Richards diffusion equation with exponential diffusivity, D(theta) = D0 exp[beta(theta-theta0)]. It is separate from the earlier Hall mortar implementation on `main`.
 
-The goal is to offer a clear and reproducible starting point for PINNs-based
-simulations of unsaturated flow in porous media.
+## Install
 
----
-
-## Overview
-
-The main training pipeline is implemented in:
-
-[`train_hall_mortar.py`](experiments/hall_mortar/train_hall_mortar.py)
-
-This script contains all components necessary to train a PINN for the 1D
-Richards diffusion equation:
-
-- Hydraulic diffusivity  
-  \[
-  D(\theta) = 247.1 \, \theta^4
-  \]
-- Fully connected neural network with 5 hidden layers of 50 neurons (tanh)
-- Interior sampling via **Latin Hypercube Sampling (LHS)**
-- PDE residual computed using **automatic differentiation**
-- Initial and boundary condition enforcement
-- **Adaptive loss balancing** for all physics terms
-- Two-stage optimization:
-  1. **Adam** (mini-batch)
-  2. **L-BFGS** (full-batch)
-
-The script prints loss values, updates adaptive weights, and performs
-full-batch refinement with L-BFGS.
-
----
-
-## Running the experiment
-
-### 1. Clone the repository
+Clone the thesis branch, then run JupyterLab from the repository root with Python 3.10 or later.
 
 ```bash
-git clone https://github.com/cfpinedam/RichardsDiffusion1D-PINNs.git
+git clone --branch reforge-v2 https://github.com/cfpineda/RichardsDiffusion1D-PINNs.git
 cd RichardsDiffusion1D-PINNs
+python -m pip install -r requirements.txt
+jupyter lab
+```
+
+Choose the appropriate PyTorch build for your CPU/GPU. The requirements are compatibility suggestions, not the archived training environment lock.
+
+## Inference without training
+
+Open [the inference quickstart](notebooks/inference_quickstart.ipynb), set `MATERIAL_KEY`, and run all cells. The bundled checkpoints correspond to thesis-selected seeds 9, 7, 4, 6, and 13 in MAT01–05 order. To evaluate a model you trained, set `CHECKPOINT_PATH` to the saved `.pt` path and set `MATERIAL_KEY` to its material. The native-grid relative L2 quicklook is not the thesis metric. Only load trusted PyTorch checkpoints.
+
+## Train
+
+Open [the training notebook](notebooks/RichardsDiffusion1D-PINNs_training_v01.ipynb). In Celda 2, set `CONFIG["material"]["clave"]` and `CONFIG["hardware"]["semilla"]` (0–14). Run cells 0–7. The five FEM CSVs in `datos/` are used locally; no access to the author's Drive is required. Defaults: 8 hidden layers, 100 neurons, GELU, 40,000 interior points, 15,000 Adam epochs, 10% mini-batches, full-batch L-BFGS; adaptive weights and RAD in Adam. GPU recommended. Celda 7 saves the checkpoint in `models/`. Choose an unused seed or move an existing checkpoint before repeating a run with the same material, seed, and configuration.
+
+## Full inference and robustness
+
+Open [the inference and robustness notebook](notebooks/RichardsDiffusion1D-PINNs_inference_robustness_v02.ipynb). It requires the full set of 15 checkpoints for each selected material, named using the training notebook convention. Only five representative checkpoints are bundled; obtain or train the other seeds for robustness. For thesis plots install a working LaTeX distribution including newtxtext, newtxmath and dvipng. Results are written to `PINN_results/`. Run Celda 12 once Celda 8 outputs exist for all five materials. The optional evidence ZIP export in Celda 10 is disabled by default. The full robustness run has not been reproduced here.
+
+## Source fidelity and changes
+
+- Canonical training_v01 and inference_robustness_v02 were obtained from the author's notebook archive. Training_v02 is explicitly excluded.
+- Training: removed execution outputs and exploratory post-training cells, replaced Drive identifiers with local placeholders, removed Drive downloading, added local data guard, root detection and a no-overwrite checkpoint guard. Saved training source had Nint=100000; set 40000 to match the prescribed definitive inference configuration. Default material/seed set to DaianMortar/9. Training functions and checkpoint format retained.
+- Full inference: cleared outputs and removed final informal notes; replaced Colab mounting, Drive API and automatic system package installation with a local storage adapter. Numerical methods and seed selection retained. Evidence ZIP export is opt-in because it requires the separate archived methodology file. LaTeX plotting still requires system dependencies.
+- Quickstart: new convenience notebook using canonical loading and prediction functions; not a source of thesis figures or reported metrics.
+- Five FEM reference CSVs and five original representative checkpoints are copied unchanged. `material_parameters.csv` is derived from the canonical training material catalog. See `SHA256SUMS.txt` for artifact checksums.
+- No license is specified in this edition.
+
+## Validation
+
+See [VALIDATION.md](VALIDATION.md) for completed tests and limitations. The original checkpoints retain their historical experiment metadata.
