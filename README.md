@@ -39,3 +39,14 @@ Open [the inference and robustness notebook](notebooks/RichardsDiffusion1D-PINNs
 ## Validation
 
 See [VALIDATION.md](VALIDATION.md) for completed tests and limitations. The original checkpoints retain their historical experiment metadata.
+
+## Full reproduction with archived artifacts
+
+The files already on this branch support the quickstart. Full reproduction requires the separate archive of original checkpoints: 75 final runs (15 per material) and 70 Daian sensitivity configurations, with one checkpoint shared between the two analyses. Those additional checkpoints are not included in this code-only change.
+
+1. Place the original checkpoints in `models/` and the five matching FEM CSVs in `datos/`; retain the filenames used by the notebooks. Load checkpoints only from a trusted source.
+2. Run all cells of [the local sensitivity notebook](notebooks/RichardsDiffusion1D-PINNs_sensitivity_local.ipynb) in Jupyter. It exports the activation/interior-points table and both architecture tables to `results/sensitivity/`.
+3. Run all cells of the inference and robustness notebook in all-material mode to regenerate the per-material results and cross-material summary from the saved checkpoints. Use LaTeX with newtxtext, newtxmath, and dvipng to render the scientific plots in thesis typography.
+4. If you have the separately archived comparison outputs, run `python verify_outputs.py --reference-dir /path/to/reference-csvs --sensitivity-reference /path/to/sensitivity_expected_v11.json`. The reference directory should contain the archived per-material and inter-material CSVs. The sensitivity reference JSON maps the three output filenames to lists of `[mantissa, exponent]` pairs in table order. These reference artifacts are not part of the code-only change.
+
+In a CPU test using the original artifacts, the three sensitivity tables matched the v11 manuscript at printed precision, the 150 per-seed relative ℓ² values matched their archived counterparts within 2 × 10⁻⁷, and 26 plot PDFs were generated in preview mode. Thesis LaTeX typography and bit-for-bit PDF reproduction were not verified. These tests reused saved checkpoints; they did not retrain the models or regenerate the FEM reference in COMSOL.
