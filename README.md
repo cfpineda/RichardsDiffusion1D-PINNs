@@ -17,7 +17,7 @@ Choose the appropriate PyTorch build for your CPU/GPU. The requirements are comp
 
 ## Inference without training
 
-Open [the inference quickstart](notebooks/inference_quickstart.ipynb), set `MATERIAL_KEY`, and run all cells. The bundled checkpoints correspond to thesis-selected seeds 9, 7, 4, 6, and 13 in MAT01–05 order. To evaluate a model you trained, set `CHECKPOINT_PATH` to the saved `.pt` path and set `MATERIAL_KEY` to its material. The native-grid relative L2 quicklook is not the thesis metric. Only load trusted PyTorch checkpoints.
+Open [the inference quickstart](notebooks/inference_quickstart.ipynb), set `MATERIAL_KEY`, and run all cells. Checkpoint widths use `d100` for 100 neurons per layer. Existing `N100` filenames also work; `Nint40000` still identifies the interior points. New training runs save with `d`. The bundled checkpoints correspond to thesis-selected seeds 9, 7, 4, 6, and 13 in MAT01–05 order. To evaluate a model you trained, set `CHECKPOINT_PATH` to the saved `.pt` path and set `MATERIAL_KEY` to its material. The native-grid relative L2 quicklook is not the thesis metric. Only load trusted PyTorch checkpoints.
 
 ## Train
 
@@ -42,7 +42,7 @@ See [VALIDATION.md](VALIDATION.md) for completed tests and limitations. The orig
 
 ## Full reproduction with archived artifacts
 
-The files already on this branch support the quickstart. Full reproduction requires the separate archive of original checkpoints: 75 final runs (15 per material) and 70 Daian sensitivity configurations, with one checkpoint shared between the two analyses. Those additional checkpoints are not included in this change. Use `data/` for new archives; the notebooks also accept the older `datos/` directory when `data/` does not exist.
+The files already on this branch support the quickstart. Full reproduction requires the separate archive of original checkpoints: 75 final runs (15 per material) and 70 Daian sensitivity configurations, with one checkpoint shared between the two analyses. Those additional checkpoints are not included in this change. Do not mix different checkpoint contents under the same scientific identifier. Byte-identical `N`/`d` aliases are accepted; when both exist, readers prefer `d`. Inference preserves historical result filenames so manuscript links and archived comparisons still work. Use `data/` for new archives; the notebooks also accept the older `datos/` directory when `data/` does not exist.
 
 1. Place the original checkpoints in `models/` and the five matching FEM CSVs in `data/`; retain the filenames used by the notebooks. Load checkpoints only from a trusted source.
 2. Run all cells of [the local sensitivity notebook](notebooks/RichardsDiffusion1D-PINNs_sensitivity_local.ipynb) in Jupyter. It exports the activation/interior-points table and both architecture tables to `results/sensitivity/`.

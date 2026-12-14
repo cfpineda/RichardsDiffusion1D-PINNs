@@ -73,6 +73,12 @@ def main():
                 atol = 2e-7 if p.name == "ResumenExperimentos_robustness_l2_by_seed.csv" and column == "error_rel_l2" else 2e-5
                 rtol = 0 if atol == 2e-7 else 1e-5
                 same = pd.api.types.is_numeric_dtype(y) and np.allclose(y, x, atol=atol, rtol=rtol, equal_nan=True)
+            elif column in {"Archivo", "archivo_checkpoint"}:
+                # Only normalize the width token, never the checkpoint identity.
+                canonical = lambda v: v.fillna("").str.replace(
+                    r"(_L\d+)_d(\d+)(_Nint)", r"\1_N\2\3", regex=True
+                )
+                same = canonical(x).equals(canonical(y))
             else:
                 same = x.fillna("").equals(y.fillna(""))
             if not same:
