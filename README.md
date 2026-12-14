@@ -1,13 +1,13 @@
 # RichardsDiffusion1D-PINNs | thesis reproducibility package
 
-This reproducibility edition accompanies the thesis on PINNs for the one-dimensional Richards diffusion equation with exponential diffusivity, D(theta) = D0 exp[beta(theta-theta0)]. It is separate from the earlier Hall mortar implementation on `main`.
+This reproducibility edition accompanies the thesis on PINNs for the one-dimensional Richards diffusion equation with exponential diffusivity, D(theta) = D0 exp[beta(theta-theta0)]. The earlier Hall mortar implementation is preserved on `legacy-hall`.
 
 ## Install
 
-Clone the thesis branch, then run JupyterLab from the repository root with Python 3.10 or later.
+Clone the repository, then run JupyterLab from the repository root with Python 3.10 or later.
 
 ```bash
-git clone --branch reforge-v2 https://github.com/cfpineda/RichardsDiffusion1D-PINNs.git
+git clone https://github.com/cfpineda/RichardsDiffusion1D-PINNs.git
 cd RichardsDiffusion1D-PINNs
 python -m pip install -r requirements.txt
 jupyter lab
@@ -25,7 +25,7 @@ Open [the training notebook](notebooks/RichardsDiffusion1D-PINNs_training_v01.ip
 
 ## Full inference and robustness
 
-Open [the inference and robustness notebook](notebooks/RichardsDiffusion1D-PINNs_inference_robustness_v02.ipynb). It requires the full set of 15 checkpoints for each selected material, named using the training notebook convention. Only five representative checkpoints are bundled; obtain or train the other seeds for robustness. For thesis plots install a working LaTeX distribution including newtxtext, newtxmath and dvipng. Results are written to `PINN_results/`. Run Celda 12 once Celda 8 outputs exist for all five materials. The optional evidence ZIP export in Celda 10 is disabled by default. The full robustness run has not been reproduced here.
+Open [the inference and robustness notebook](notebooks/RichardsDiffusion1D-PINNs_inference_robustness_v02.ipynb). It requires the full set of 15 checkpoints for each selected material, named using the training notebook convention. Only five representative checkpoints are bundled; obtain or train the other seeds for robustness. By default the plots render with Matplotlib, without LaTeX. For original thesis typography, set `USAR_LATEX_TESIS = True` in inference Celda 0 and install a LaTeX distribution including newtxtext, newtxmath and dvipng. Results are written to `PINN_results/`. Run Celda 12 once Celda 8 outputs exist for all five materials. The optional evidence ZIP export in Celda 10 is disabled by default. The full robustness run has not been reproduced here.
 
 ## Source fidelity and changes
 
@@ -46,7 +46,7 @@ The files already on this branch support the quickstart. Full reproduction requi
 
 1. Place the original checkpoints in `models/` and the five matching FEM CSVs in `datos/`; retain the filenames used by the notebooks. Load checkpoints only from a trusted source.
 2. Run all cells of [the local sensitivity notebook](notebooks/RichardsDiffusion1D-PINNs_sensitivity_local.ipynb) in Jupyter. It exports the activation/interior-points table and both architecture tables to `results/sensitivity/`.
-3. Run all cells of the inference and robustness notebook in all-material mode to regenerate the per-material results and cross-material summary from the saved checkpoints. Use LaTeX with newtxtext, newtxmath, and dvipng to render the scientific plots in thesis typography.
+3. Run all cells of the inference and robustness notebook in all-material mode to regenerate the per-material results and cross-material summary from the saved checkpoints. The default plots require no LaTeX. Use the optional thesis typography setting for NewTX fonts.
 4. If you have the separately archived comparison outputs, run `python verify_outputs.py --reference-dir /path/to/reference-csvs --sensitivity-reference /path/to/sensitivity_expected_v11.json`. The reference directory should contain the archived per-material and inter-material CSVs. The sensitivity reference JSON maps the three output filenames to lists of `[mantissa, exponent]` pairs in table order. These reference artifacts are not part of the code-only change.
 
 In a CPU test using the original artifacts, the three sensitivity tables matched the v11 manuscript at printed precision, the 150 per-seed relative ℓ² values matched their archived counterparts within 2 × 10⁻⁷, and 26 plot PDFs were generated in preview mode. Thesis LaTeX typography and bit-for-bit PDF reproduction were not verified. These tests reused saved checkpoints; they did not retrain the models or regenerate the FEM reference in COMSOL.
